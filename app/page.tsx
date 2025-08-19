@@ -233,7 +233,7 @@ export default function DopeTechEcommerce() {
       try {
         // Fetching weekly picks from Supabase
         
-        const weeklyPicksData = await getWeeklyPicks(4)
+        const weeklyPicksData = await getWeeklyPicks(4) // Fetch 4 products for 2x2 grid
         
         if (isMounted) {
           // Weekly picks fetched successfully
@@ -1208,11 +1208,11 @@ export default function DopeTechEcommerce() {
         </div>
       </section>
 
-             {/* Dope Weekly Picks Section - Enhanced Typography */}
-       <section className="pt-8 sm:pt-12 md:pt-16 lg:pt-20 pb-16 sm:pb-20 md:pb-24 lg:pb-32 overflow-hidden relative section-slide-in" style={{ background: 'linear-gradient(135deg, #000000 0%, #1a1a0a 50%, #000000 100%)' }}>
+             {/* Dope Weekly Picks Section - Reduced Gap */}
+       <section className="pt-4 sm:pt-6 md:pt-8 lg:pt-10 pb-8 sm:pb-10 md:pb-12 lg:pb-16 overflow-hidden relative section-slide-in" style={{ background: 'linear-gradient(135deg, #000000 0%, #1a1a0a 50%, #000000 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="w-full mx-auto mt-6 sm:mt-8 md:mt-10 lg:mt-12 xl:mt-16 mb-6 sm:mb-8 md:mb-10 lg:mb-12 animate-fade-in-up stagger-5">
-            <div className="text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12">
+          <div className="w-full mx-auto mt-2 sm:mt-4 md:mt-6 lg:mt-8 mb-4 sm:mb-6 md:mb-8 lg:mb-10 animate-fade-in-up stagger-5">
+            <div className="text-center mb-4 sm:mb-6 md:mb-8 lg:mb-10">
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 sm:mb-4 md:mb-6 text-shadow">
                 Dope <span className="text-gradient">Weekly Picks</span>
               </h2>
@@ -1221,16 +1221,16 @@ export default function DopeTechEcommerce() {
               </p>
             </div>
             
-            {/* Responsive Grid Layout - Enhanced Spacing */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 lg:gap-10 max-w-6xl mx-auto">
+            {/* Mobile Layout Applied to Desktop - 2x2 Grid */}
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 md:gap-8 max-w-5xl mx-auto">
               {weeklyPicks.map((product, index) => (
                 <div key={`weekly-pick-${product.id}`} className="group relative animate-fade-in-up product-card-fluid scroll-animate" style={{ animationDelay: `${index * 0.1}s` }}>
                   <div 
-                    className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white/5 to-white/10 border-0 sm:border sm:border-white/10 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-rotate-1 cursor-pointer"
+                    className="relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-white/5 to-white/10 border-0 sm:border sm:border-white/10 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 cursor-pointer"
                     onClick={() => router.push(`/product/${product.id}`)}
                   >
-                    {/* Responsive Image Container */}
-                    <div className="w-full h-64 sm:h-80 md:h-96 lg:h-[28rem] xl:h-[32rem] mx-auto">
+                    {/* Responsive Image Container - Smaller Boxes */}
+                    <div className="w-full h-48 sm:h-56 md:h-64 lg:h-48 xl:h-56 mx-auto">
                       <img
                         src={getPrimaryImageUrl(product)}
                         alt={product.name}
@@ -1245,26 +1245,27 @@ export default function DopeTechEcommerce() {
                     {/* Enhanced Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500" />
                     
-                    {/* Product Info Overlay */}
-                    <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 md:p-5 lg:p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                      <div className="space-y-2 sm:space-y-3 md:space-y-4">
-                        <h3 className="text-white font-bold text-base sm:text-lg md:text-xl lg:text-2xl mb-2 line-clamp-2 leading-tight">{product.name}</h3>
-                        <p className="text-[#F7DD0F] font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl mb-2 sm:mb-3">Rs {product.price}</p>
+                    {/* Product Info Overlay - Compact */}
+                    <div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 md:p-4 lg:p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                      <div className="space-y-1 sm:space-y-2 md:space-y-3">
+                        <h3 className="text-white font-bold text-sm sm:text-base md:text-lg lg:text-lg mb-1 line-clamp-2 leading-tight">{product.name}</h3>
+                        <p className="text-[#F7DD0F] font-bold text-base sm:text-lg md:text-xl lg:text-xl mb-1 sm:mb-2">Rs {product.price}</p>
                         <button
                           onClick={(e) => {
                             e.stopPropagation()
                             handleAddToCartWithTracking(product)
                           }}
-                          className="bg-[#F7DD0F] text-black px-3 sm:px-4 md:px-5 py-2 sm:py-3 rounded-xl font-bold hover:bg-[#F7DD0F]/90 transition-all duration-300 hover:shadow-2xl w-full text-xs sm:text-sm md:text-base shadow-lg z-10 relative cursor-pointer btn-fluid"
+                          className="bg-[#F7DD0F] text-black hover:bg-[#F7DD0F]/90 transition-all duration-200 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-10 lg:h-10 rounded-full flex items-center justify-center shadow-lg"
+                          disabled={!product.in_stock}
                         >
-                          Add to Cart
+                          <Plus className="w-3 h-3 sm:w-4 sm:h-4" />
                         </button>
                       </div>
                     </div>
                     
-                    {/* Floating Elements */}
-                    <div className="absolute top-2 sm:top-3 md:top-4 left-2 sm:left-3 md:left-4 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-200">
-                      <div className="w-2 h-2 sm:w-3 sm:h-3 bg-[#F7DD0F] rounded-full animate-pulse"></div>
+                    {/* Floating Elements - Smaller */}
+                    <div className="absolute top-1 sm:top-2 md:top-3 lg:top-2 left-1 sm:left-2 md:left-3 lg:left-2 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-200">
+                      <div className="w-1 h-1 sm:w-2 sm:h-2 md:w-3 md:h-3 lg:w-2 lg:h-2 bg-[#F7DD0F] rounded-full animate-pulse"></div>
                     </div>
                   </div>
                 </div>

@@ -257,7 +257,7 @@ export async function getDopePicks(maxCount: number = 6): Promise<Product[]> {
   }
 }
 
-// Get random weekly picks (maximum 4 products)
+// Get random weekly picks (can duplicate to fill grid)
 export async function getWeeklyPicks(maxCount: number = 4): Promise<Product[]> {
   try {
     // Add timeout protection
@@ -281,17 +281,71 @@ export async function getWeeklyPicks(maxCount: number = 4): Promise<Product[]> {
     if (!data || data.length === 0) {
       console.log('⚠️ No products in database for weekly picks, using fallback')
       const shuffled = [...fallbackProducts].sort(() => Math.random() - 0.5);
-      return shuffled.slice(0, Math.min(maxCount, shuffled.length));
+      if (shuffled.length === 0) {
+        return [];
+      }
+      
+      // If we need more products than available, duplicate them
+      if (maxCount > shuffled.length) {
+        const result = [];
+        for (let i = 0; i < maxCount; i++) {
+          const product = shuffled[i % shuffled.length];
+          // Create a unique copy with a modified ID to avoid conflicts
+          result.push({
+            ...product,
+            id: product.id * 1000 + i // Make each copy unique
+          });
+        }
+        return result;
+      }
+      
+      return shuffled.slice(0, maxCount);
     }
 
-    // Randomly shuffle the products and take up to maxCount
+    // Randomly shuffle the products and duplicate if needed to fill maxCount
     const shuffled = [...(data as unknown as Product[])].sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, Math.min(maxCount, shuffled.length));
+    if (shuffled.length === 0) {
+      return [];
+    }
+    
+    // If we need more products than available, duplicate them
+    if (maxCount > shuffled.length) {
+      const result = [];
+      for (let i = 0; i < maxCount; i++) {
+        const product = shuffled[i % shuffled.length];
+        // Create a unique copy with a modified ID to avoid conflicts
+        result.push({
+          ...product,
+          id: product.id * 1000 + i // Make each copy unique
+        });
+      }
+      return result;
+    }
+    
+    return shuffled.slice(0, maxCount);
   } catch (error) {
     console.error('❌ Error fetching weekly picks:', error);
     // Use fallback products for weekly picks
     const shuffled = [...fallbackProducts].sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, Math.min(maxCount, shuffled.length));
+    if (shuffled.length === 0) {
+      return [];
+    }
+    
+    // If we need more products than available, duplicate them
+    if (maxCount > shuffled.length) {
+      const result = [];
+      for (let i = 0; i < maxCount; i++) {
+        const product = shuffled[i % shuffled.length];
+        // Create a unique copy with a modified ID to avoid conflicts
+        result.push({
+          ...product,
+          id: product.id * 1000 + i // Make each copy unique
+        });
+      }
+      return result;
+    }
+    
+    return shuffled.slice(0, maxCount);
   }
 }
 
