@@ -1052,10 +1052,10 @@ export default function DopeTechEcommerce() {
               )}
             </div>
 
-            {/* Dope Picks Section - Enhanced Typography */}
-            <div className="w-full mx-auto mt-12 mb-12 animate-fade-in-up stagger-4">
-              <div className="text-center mb-12">
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 text-shadow">
+            {/* Dope Picks Section - Mobile Optimized Spacing */}
+            <div className="w-full mx-auto mt-6 sm:mt-12 mb-6 sm:mb-12 animate-fade-in-up stagger-4">
+              <div className="text-center mb-4 sm:mb-12">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 sm:mb-6 text-shadow">
                   Dope <span className="text-gradient">Picks</span>
                 </h2>
                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium">
@@ -1075,18 +1075,18 @@ export default function DopeTechEcommerce() {
               />
             </div>
             
-            {/* Dope Categories Header */}
-            <div className="text-center mb-12 animate-fade-in-up stagger-4">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 text-shadow">
-                Dope <span className="text-gradient">Categories</span>
-              </h2>
+            {/* Dope Categories Header - Mobile Optimized Spacing */}
+            <div className="text-center mb-4 sm:mb-12 animate-fade-in-up stagger-4">
+                              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 sm:mb-6 text-shadow">
+                  Dope <span className="text-gradient">Categories</span>
+                </h2>
               <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium">
                 Filter by your favorite tech categories
               </p>
             </div>
 
-            {/* Category Filter - Simplified Design */}
-            <div ref={categorySectionRef} className="mb-12 px-4 animate-fade-in-up stagger-5">
+            {/* Category Filter - Mobile Optimized Spacing */}
+            <div ref={categorySectionRef} className="mb-6 sm:mb-12 px-4 animate-fade-in-up stagger-5">
               {/* Unified Category Layout */}
               <div className="flex flex-wrap justify-center gap-3 w-full">
                 {categories.map((category, index) => (
@@ -1119,7 +1119,7 @@ export default function DopeTechEcommerce() {
           {/* Products Grid - Mobile Optimized 2x2 */}
           <div 
             data-products-section
-            className={`grid gap-4 sm:gap-4 md:gap-6 lg:gap-8 xl:gap-10 mt-6 sm:mt-8 md:mt-10 lg:mt-12 cv-auto ${
+            className={`grid gap-4 sm:gap-4 md:gap-6 lg:gap-8 xl:gap-10 mt-4 sm:mt-8 md:mt-10 lg:mt-12 cv-auto ${
               viewMode === "grid" 
                 ? "grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" 
                 : "grid-cols-1"
@@ -1208,15 +1208,15 @@ export default function DopeTechEcommerce() {
         </div>
       </section>
 
-             {/* Dope Weekly Picks Section - Reduced Gap */}
-       <section className="pt-4 sm:pt-6 md:pt-8 lg:pt-10 pb-8 sm:pb-10 md:pb-12 lg:pb-16 overflow-hidden relative section-slide-in" style={{ background: 'linear-gradient(135deg, #000000 0%, #1a1a0a 50%, #000000 100%)' }}>
+             {/* Dope Weekly Picks Section - Mobile Optimized Spacing */}
+       <section className="pt-2 sm:pt-6 md:pt-8 lg:pt-10 pb-6 sm:pb-10 md:pb-12 lg:pb-16 overflow-hidden relative section-slide-in" style={{ background: 'linear-gradient(135deg, #000000 0%, #1a1a0a 50%, #000000 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="w-full mx-auto mt-2 sm:mt-4 md:mt-6 lg:mt-8 mb-4 sm:mb-6 md:mb-8 lg:mb-10 animate-fade-in-up stagger-5">
-            <div className="text-center mb-4 sm:mb-6 md:mb-8 lg:mb-10">
+          <div className="w-full mx-auto mt-1 sm:mt-4 md:mt-6 lg:mt-8 mb-2 sm:mb-6 md:mb-8 lg:mb-10 animate-fade-in-up stagger-5">
+            <div className="text-center mb-2 sm:mb-6 md:mb-8 lg:mb-10">
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 sm:mb-4 md:mb-6 text-shadow">
                 Dope <span className="text-gradient">Weekly Picks</span>
               </h2>
-              <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium">
+              <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium mb-6 sm:mb-8 md:mb-10 lg:mb-12">
                 This week's featured selections
               </p>
             </div>
@@ -1280,10 +1280,10 @@ export default function DopeTechEcommerce() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div className="text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12 animate-fade-in-up">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-3 sm:mb-4 md:mb-6 text-shadow">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 sm:mb-4 md:mb-6 text-shadow">
               Dope <span className="text-gradient">Recommendations</span>
             </h2>
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-400">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 font-medium">
               Grab these and more on our Instagram
             </p>
           </div>
