@@ -112,7 +112,7 @@ export default function TestDBPage() {
             <div key={product.id} className="flex items-center justify-between p-2 bg-white/5 rounded">
               <div>
                 <span className="font-medium">{product.name}</span>
-                <span className="text-gray-400 ml-2">- ${product.price}</span>
+                <span className="text-gray-400 ml-2">- Rs {product.price}</span>
               </div>
               <span className="text-sm text-gray-400">{product.category}</span>
             </div>

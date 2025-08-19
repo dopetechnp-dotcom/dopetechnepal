@@ -850,7 +850,7 @@ export default function DopeTechEcommerce() {
           <div className="text-center">
             <div className="w-16 h-16 border-4 border-[#F7DD0F] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
             <p className="text-[#F7DD0F] font-semibold mb-2">Loading DopeTech...</p>
-            <p className="text-gray-400 text-sm mb-4">Fetching products from our database</p>
+            <p className="text-gray-400 text-sm mb-4">Curating dope picks for you</p>
             <div className="flex justify-center space-x-1">
               <div className="w-2 h-2 bg-[#F7DD0F] rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
               <div className="w-2 h-2 bg-[#F7DD0F] rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
@@ -999,32 +999,6 @@ export default function DopeTechEcommerce() {
               </div>
               
               <div className="space-y-2">
-                {/* Home Button */}
-                <button
-                  onClick={() => {
-                    handleCategoryClick('all')
-                    setIsMobileMenuOpen(false)
-                  }}
-                  className={`w-full flex items-center space-x-2 px-3 py-2.5 rounded-xl transition-all duration-200 ${
-                    selectedCategory === 'all'
-                      ? "bg-[#F7DD0F] text-black shadow-lg"
-                      : "text-white bg-white/5 border border-white/20 hover:bg-white/10 shadow-lg"
-                  }`}
-                  style={{ minHeight: '48px', minWidth: '44px' }}
-                >
-                  {/* Home Icon */}
-                  <div className={`flex-shrink-0 ${
-                    selectedCategory === 'all' ? "text-black" : "text-[#F7DD0F]"
-                  }`}>
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                    </svg>
-                  </div>
-                  
-                  {/* Home Text */}
-                  <span className="font-medium text-sm">Home</span>
-                </button>
-
                 {categories.map((category) => (
                   <button
                     key={category.id}
@@ -1081,10 +1055,10 @@ export default function DopeTechEcommerce() {
             {/* Dope Picks Section - Enhanced Typography */}
             <div className="w-full mx-auto mt-12 mb-12 animate-fade-in-up stagger-4">
               <div className="text-center mb-12">
-                <h2 className="text-4xl font-bold text-white mb-6 text-shadow">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 text-shadow">
                   Dope <span className="text-gradient">Picks</span>
                 </h2>
-                <p className="text-lg text-gray-300 font-medium">
+                <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium">
                   Handpicked for you
                 </p>
               </div>
@@ -1103,10 +1077,10 @@ export default function DopeTechEcommerce() {
             
             {/* Dope Categories Header */}
             <div className="text-center mb-12 animate-fade-in-up stagger-4">
-              <h2 className="text-4xl font-bold text-white mb-6 text-shadow">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 text-shadow">
                 Dope <span className="text-gradient">Categories</span>
               </h2>
-              <p className="text-lg text-gray-300 font-medium">
+              <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium">
                 Filter by your favorite tech categories
               </p>
             </div>

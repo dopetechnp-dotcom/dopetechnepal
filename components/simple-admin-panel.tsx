@@ -464,7 +464,7 @@ export function SimpleAdminPanel() {
                           <p className="text-sm text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">{product.description}</p>
                           
                           <div className="flex items-center justify-between">
-                            <span className="text-lg font-bold text-yellow-400">${product.price}</span>
+                            <span className="text-lg font-bold text-yellow-400">Rs {product.price}</span>
                             <div className="flex space-x-2">
                               <motion.button
                                 whileHover={{ scale: 1.05 }}

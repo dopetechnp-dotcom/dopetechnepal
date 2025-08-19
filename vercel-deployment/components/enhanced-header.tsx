@@ -254,15 +254,6 @@ export function EnhancedHeader({ onSearchToggle, onCategorySelect, className = '
 
                   {/* Navigation Links */}
                   <nav className="space-y-1 sm:space-y-2">
-                    <motion.button
-                      whileHover={{ x: 5 }}
-                      className="w-full flex items-center space-x-2 sm:space-x-3 p-2.5 sm:p-3 text-left text-gray-700 dark:text-gray-300 hover:text-primary hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 text-sm sm:text-base"
-                      onClick={() => handleCategoryClick('all')}
-                    >
-                      <Home className="w-4 h-4 sm:w-5 sm:h-5" />
-                      <span>Home</span>
-                    </motion.button>
-                    
                     {categories.map((category) => (
                       <motion.button
                         key={category.id}
